@@ -1,0 +1,319 @@
+/* Anand Homeopathy Modernized Styles */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: url('../images/Homeopathy/bg-body.jpg') no-repeat center top;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Animation Keyframes */
+@keyframes slideIn {
+  from { transform: translateY(-100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s ease-out;
+}
+
+/* Custom Styles to Complement Tailwind */
+header {
+  transition: all 0.3s ease;
+  background-color: rgb(249, 186, 67);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    position: relative;
+    text-decoration: none;
+  }
+  .nav-link.active {
+    background-color: #15803d; /* Green shade for active state */
+    color: white;
+    transform: translateY(-2px);
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease-in-out;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+footer img, main img {
+  transition: transform 0.3s ease;
+}
+
+aside {
+  transition: all 0.3s ease;
+  background-color: rgb(166, 194, 185);
+}
+
+aside .flex {
+  align-items: flex-start;
+}
+
+aside .flex i {
+  flex-shrink: 0;
+  width: 1.5rem;
+  text-align: center;
+}
+
+aside .flex span {
+  word-break: break-all;
+  overflow-wrap: break-word;
+  flex: 1;
+}
+
+/* Mobile Menu Styles */
+#nav-menu {
+  transition: all 0.3s ease;
+}
+
+#nav-menu.mobile-open {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 4rem; /* Adjust based on header height */
+  left: 0;
+  width: 100%;
+  background-color: rgb(249, 186, 67); /* Match header background */
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+#nav-menu.mobile-open ul {
+  flex-direction: column;
+  align-items: center;
+}
+
+#nav-menu.mobile-open ul li {
+  margin: 0.5rem 0;
+}
+
+/* Footer Styles */
+#footer {
+  background: #ffc605 url('../images/bg-footer.jpg') repeat-x center top;
+  padding: 20px 0;
+}
+
+#footer div {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 15px;
+  margin-right: 150px;
+}
+
+#footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  justify-content: center;
+  color:white
+}
+
+#footer ul li {
+  flex: 1 1 200px;
+  max-width: 240px;
+  margin: 10px;
+  text-align: left; /* Align content to the right */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+#footer ul li img {
+  display: block;
+  width: 100%;
+  max-width: 250px; /* Increased image size */
+  height: 170px; /* Set explicit height for images */
+  object-fit: cover; /* Ensure images scale properly */
+  margin: 0 0 10px 0; /* Adjusted margin for right alignment */
+  margin-left: 150px; /* Add right margin for spacing */
+}
+
+#footer ul li h4 {
+  color:black;
+  font-family: 'DeliusSwashCapsRegular', Arial, sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.5; 
+    padding: 0 10px;
+  text-shadow: 1px 1px #f2f96f;
+}
+
+#footer ul li p {
+  color: #3f2608;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0 10px 10px;
+  text-align: left; /* Align text to the right */
+}
+
+#footer .footnote {
+  color: #a77600;
+  font-size: 0.9rem;
+  margin: 0;
+  padding: 15px 0;
+  text-align: center;
+}
+/* Responsive Design */
+@media (max-width: 1024px) {
+  aside {
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    top: 0;
+  }
+
+  main {
+    margin-left: 0 !important;
+  }
+
+  .container {
+    padding: 0 10px;
+  }
+
+  #footer ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #footer ul li {
+    max-width: 100%;
+    margin: 10px 0;
+    align-items: center; /* Center align for mobile */
+    text-align: center; /* Center text for mobile */
+  }
+
+  #footer ul li img {
+    max-width: 150px; /* Adjusted for smaller screens */
+    height: 120px; /* Maintain increased height */
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 0.75rem;
+  }
+
+  header .container {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  nav ul {
+    width: 100%;
+  }
+
+  nav ul li {
+    margin: 0.5rem 0;
+  }
+
+  nav ul li a {
+    padding: 0.75rem;
+    font-size: 1.1rem;
+  }
+
+  .grid.md\:grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    padding: 0.75rem;
+  }
+
+  main {
+    padding: 0.75rem;
+  }
+
+  #footer ul li img {
+    max-width: 120px;
+    height: 100px; /* Adjusted height for smaller screens */
+  }
+
+  #footer ul li h4 {
+    font-size: 1rem;
+  }
+
+  #footer ul li p {
+    font-size: 0.75rem;
+    text-align: center; /* Center text for smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  header img {
+    height: 50px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+  }
+
+  #footer ul li {
+    flex: 1 1 100%;
+  }
+
+  #footer ul li img {
+    max-width: 100px;
+    height: 90px; /* Adjusted height for smallest screens */
+    margin-right: 180px; /* Remove right margin for smaller screens */
+  }
+
+  #footer .footnote {
+    font-size: 0.75rem;
+  }
+}
+
+/* Ensure content readability on background images */
+.bg-cover {
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-content-overlay {
+  background: rgba(255, 255, 255, 0.85);
+}
